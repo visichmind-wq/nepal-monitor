@@ -17,7 +17,9 @@ const VIEWPORTS = [
   { w: 1440, h: 900, n: '1440 (десктоп)' },
 ];
 
-const browser = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' });
+// Шлях до браузера не прописуємо жорстко: playwright сам знаходить встановлений chromium.
+// Якщо потрібен конкретний — передати через змінну середовища PW_CHROME.
+const browser = await chromium.launch(process.env.PW_CHROME ? { executablePath: process.env.PW_CHROME } : {});
 let problems = 0;
 
 // три стани, які реально бувають у глядача:
